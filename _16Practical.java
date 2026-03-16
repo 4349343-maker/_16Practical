@@ -1,3 +1,9 @@
+/**
+ * Nkila Thandolwam
+ * Student number: 4349343
+ * Practical 6 Term 1
+ * Thank you ...... :) */
+
 import java.util.Arrays;
 
 public class _16Practical {
