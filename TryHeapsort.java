@@ -25,5 +25,42 @@ public class TryHeapsort {
         }
     }
 
-    public void build
+    public void buildHeapBottomUp(int[] arr){
+
+        heap = arr;
+        size= arr.length;
+
+        for (int i =(size/2)-1;i>=0;i--){
+            heapifyDown(i);
+        }
+    }
+
+    private void heapifyDown(int index) {
+
+        int largest = index;
+        int left = 2*index+1;
+        int right =2*index+2;
+
+        if (left <size && heap[left] > heap[largest]) {
+            largest = left;
+        }
+        if (right < size && heap[right]> heap[largest]){
+            largest = right;
+        }
+
+        if( largest != index){
+            int temp = heap[index];
+            heap[index]= heap[largest];
+            heap[largest] = temp;
+
+            heapifyDown(largest);
+        }
+    }
+
+    // Heap sort
+    public void heapSort(){
+        for (int i = size-1; i>0; i--){
+            int temp
+        }
+    }
 }
