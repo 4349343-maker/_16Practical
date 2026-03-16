@@ -25,5 +25,5 @@ public class TryHeapsort {
         }
     }
 
-    public void
+    public void build
 }
