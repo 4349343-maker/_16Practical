@@ -60,7 +60,12 @@ public class TryHeapsort {
     // Heap sort
     public void heapSort(){
         for (int i = size-1; i>0; i--){
-            int temp
+            int temp = heap[0];
+            heap[0] =heap[i];
+            heap[i] =temp;
+            size--;
+
+            heapifyDown(0);
         }
     }
 }
