@@ -10,7 +10,7 @@ public class _16Practical {
 
     public static void main(String[] args) {
 
-        String[] words = {"apple","pear","banana","orange","grape","kiwi","melon"};
+        String[] words = {"banana","grape","apple","orange","pear","kiwi","melon"};
 
         System.out.println("Before heap operations:");
         System.out.println(Arrays.toString(words));
@@ -44,10 +44,11 @@ public class _16Practical {
 
         System.out.println("Bottom-Up Heap Build Time: " + bottomUpTime + " ns");
 
+        // Call heapSort on the bottom-up heap
+        bottomUpHeap.heapSort();
+
         // Display sorted contents
         System.out.println("After heap sort:");
         System.out.println(Arrays.toString(bottomUpHeap.getHeap()));
-
-
     }
 }
