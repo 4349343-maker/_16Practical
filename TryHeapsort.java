@@ -1,56 +1,65 @@
-import java.util.Arrays;
 public class TryHeapsort {
-    private int[] heap ;
+
+    private String[] heap;
     private int size;
-    public void Heap(int capacity ){
-        heap = new int[capacity];
+
+    // Constructor
+    public TryHeapsort(int capacity){
+        heap = new String[capacity];
         size = 0;
     }
-    public void insert(int Node){
-        heap[size] = Node;
+
+    // Insert (top-down heap)
+    public void insert(String node){
+        heap[size] = node;
         heapifyUp(size);
         size++;
     }
 
-    private void heapifyUp(int index) {
-        int parent = (index-1)/2;
-        while(index > 0 && heap[index]>heap[parent]) {
-            int temp = heap[index];
-            heap[index]= heap[parent];
-            heap[parent]= temp;
+    private void heapifyUp(int index){
 
-            index= parent;
-            parent =(index -1)/2;
+        int parent = (index - 1) / 2;
 
+        while(index > 0 && heap[index].compareTo(heap[parent]) > 0){
+
+            String temp = heap[index];
+            heap[index] = heap[parent];
+            heap[parent] = temp;
+
+            index = parent;
+            parent = (index - 1) / 2;
         }
     }
 
-    public void buildHeapBottomUp(int[] arr){
+    // Bottom-up heap
+    public void buildHeapBottomUp(String[] arr){
 
         heap = arr;
-        size= arr.length;
+        size = arr.length;
 
-        for (int i =(size/2)-1;i>=0;i--){
+        for(int i = (size/2) - 1; i >= 0; i--){
             heapifyDown(i);
         }
     }
 
-    private void heapifyDown(int index) {
+    private void heapifyDown(int index){
 
         int largest = index;
-        int left = 2*index+1;
-        int right =2*index+2;
+        int left = 2*index + 1;
+        int right = 2*index + 2;
 
-        if (left <size && heap[left] > heap[largest]) {
+        if(left < size && heap[left].compareTo(heap[largest]) > 0){
             largest = left;
         }
-        if (right < size && heap[right]> heap[largest]){
+
+        if(right < size && heap[right].compareTo(heap[largest]) > 0){
             largest = right;
         }
 
-        if( largest != index){
-            int temp = heap[index];
-            heap[index]= heap[largest];
+        if(largest != index){
+
+            String temp = heap[index];
+            heap[index] = heap[largest];
             heap[largest] = temp;
 
             heapifyDown(largest);
@@ -59,13 +68,23 @@ public class TryHeapsort {
 
     // Heap sort
     public void heapSort(){
-        for (int i = size-1; i>0; i--){
-            int temp = heap[0];
-            heap[0] =heap[i];
-            heap[i] =temp;
-            size--;
 
+        int originalSize = size;
+
+        for(int i = size - 1; i > 0; i--){
+
+            String temp = heap[0];
+            heap[0] = heap[i];
+            heap[i] = temp;
+
+            size--;
             heapifyDown(0);
         }
+
+        size = originalSize;
+    }
+
+    public String[] getHeap(){
+        return heap;
     }
 }
